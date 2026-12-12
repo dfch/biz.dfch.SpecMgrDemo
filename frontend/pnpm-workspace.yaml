@@ -1,2 +1,8 @@
 packages:
   - "."
+
+# cross-spawn 7.0.6 (from @stryker-mutator/core through execa) has GHSA-ghv9-86vm-4v8m (Critical),
+# GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (High). 7.1.1 has the fix (same license MIT, same dependencies).
+# Delete this override when the version that Stryker uses is 7.1.1 or higher.
+overrides:
+  cross-spawn: 7.1.1

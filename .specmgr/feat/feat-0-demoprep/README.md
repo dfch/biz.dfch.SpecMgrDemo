@@ -168,6 +168,10 @@ The scripts in `bin/` are the commands of the demo. Their names follow the form 
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+#### 2026-12-12 21:30:00.000Z - Fix of the gate vuln-scan
+
+The gate `vuln-scan` stopped on `dev` and on this branch: advisories of 2026-12-01 to 2026-12-04 for packages of the frontend dev tools. The owner decided to fix it in this pull request. `frontend/pnpm-workspace.yaml` overrides `cross-spawn` to 7.1.1 (MIT, from `@stryker-mutator/core` through `execa`; GHSA-ghv9-86vm-4v8m Critical, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f High). The Medium finding GHSA-c859-jr93-m5j4 of `minimatch@10.2.6` is in `tools/security/osv-baseline.txt`, because the fix is in minimatch 11 (a major version under Stryker and archunit). The gates `sbom`, `vuln-scan`, `license-check`, `test-unit-frontend`, `mutation-frontend`, `architecture-frontend` and `compile` pass. Open: delete the override when Stryker uses cross-spawn 7.1.1 or higher.
+
 #### 2026-12-12 09:00:00.000Z - Merge of origin/dev, status review, handover
 
 Done: `origin/dev` (with feat-9, feat-48 and feat-50) is merged into the branch. The branch started from feat-9 before its merge, so the merge keeps the version of `dev` for each file outside this feature, and adds only the changes of this feature: this folder and the 16 documents of phase 180. The close-out of feat-9 that was pushed after its merge is in the same pull request (SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8, Step 8). `bin/_common.sh` puts the pinned tools (JDK, pnpm, just) first in the PATH. The gates `validate`, `traceability`, `commit-check`, `check-sudo`, `secret-scan` and `check-workflows` pass. The status is `review`.

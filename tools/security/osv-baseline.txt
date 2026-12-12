@@ -1,5 +1,7 @@
 # The baseline of OSV-Scanner (feat-9-walking-skeleton, Task 500.110, REQ-006). The state of the feature on 2026-11-17:
 # 5 findings, all of the level Medium (CVSS 6.9 and 6.3), all in the frontend (npm). 0 Critical, 0 High.
+# Added on 2026-12-12 (owner decision, feat-0-demoprep): GHSA-c859-jr93-m5j4 minimatch@10.2.6 (Medium, CVSS 5.4). The fix is in
+# minimatch 11, a major version under @stryker-mutator/core and archunit (dev tools only). 6 findings, all Medium.
 #
 # One line for each finding: the OSV identifier, a space, and the package with its version (<name>@<version>).
 # The file has the identifiers and the counts only: no advisory text and no copy of a record (the condition of the
@@ -11,6 +13,7 @@
 #   - A line of this file that has no finding any more is a warning: delete the line (the baseline gets smaller).
 #   - A new version of the package is another line: the finding of the old version is no finding any more.
 # CODEOWNERS covers /tools/, so the owner reviews each change of this file.
+GHSA-c859-jr93-m5j4 minimatch@10.2.6
 GHSA-g3hv-75wg-m249 minimatch@10.2.6
 GHSA-4mjr-xmp4-gh2g qs@6.15.1
 GHSA-6pq8-jhm2-2vcw qs@6.15.1
