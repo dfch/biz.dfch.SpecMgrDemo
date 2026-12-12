@@ -17,6 +17,19 @@ FRONTEND_PORT="${FRONTEND_PORT:-5273}"
 API_DOCS_PORT="${API_DOCS_PORT:-8091}"
 MODEL_SITE_PORT="${MODEL_SITE_PORT:-8092}"
 
+# The pinned tools of feat-5 (JDK 21, pnpm, just) are in TOOLS_HOME and are not in the PATH of a shell that did not read the env file.
+# Put them first in the PATH, so the demo scripts also work in a clean shell (found on nxt: "pnpm is not installed").
+TOOLS_HOME="${TOOLS_HOME:-${HOME}/.local/opt/biz.dfch.SpecMgrDemo}"
+if [[ -d "${TOOLS_HOME}" ]]; then
+    for d in "${TOOLS_HOME}"/jdk-*; do
+        [[ -x "${d}/bin/javac" ]] && { export JAVA_HOME="${d}"; PATH="${d}/bin:${PATH}"; }
+    done
+    for d in "${TOOLS_HOME}"/pnpm-* "${TOOLS_HOME}"/just-*; do
+        [[ -d "${d}" ]] && PATH="${d}:${PATH}"
+    done
+    export PATH
+fi
+
 # Rootless Docker maps the host user to root inside the container, so "-u <host uid>" would write as another user (found on nxt).
 if [[ -z "${DOCKER_USER:-}" ]]; then
     if docker info --format '{{.SecurityOptions}}' 2>/dev/null | grep -q rootless; then DOCKER_USER="0:0"; else DOCKER_USER="$(id -u):$(id -g)"; fi
