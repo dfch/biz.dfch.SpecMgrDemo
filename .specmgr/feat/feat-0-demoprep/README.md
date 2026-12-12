@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-17T07:24:57.788+01:00'
 id: feat-0-demoprep
-status: progress
+status: review
 type: feat
-updated: '2026-11-17T10:04:28.929+01:00'
+updated: '2026-12-12T10:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -158,7 +158,7 @@ The scripts in `bin/` are the commands of the demo. Their names follow the form 
 
 ### Current Status
 
-**As of 2026-11-17**: All phases (100 to 190) are done and all acceptance criteria are met. Phases 180 and 190 are not committed yet. `PRESENTATION.pdf` has 10 slides (one backup slide for the two Playwright tests). The branch `feat-0-demoprep` is pushed to `origin` (see the entry of the push in the Updates).
+**As of 2026-12-12**: All phases (100 to 190) are done, all acceptance criteria are met, and all work is committed. The status is `review`: the branch has `origin/dev` merged in and waits for the review of the owner (SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8).
 
 ### Blockers
 
@@ -167,6 +167,12 @@ The scripts in `bin/` are the commands of the demo. Their names follow the form 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 09:00:00.000Z - Merge of origin/dev, status review, handover
+
+Done: `origin/dev` (with feat-9, feat-48 and feat-50) is merged into the branch. The branch started from feat-9 before its merge, so the merge keeps the version of `dev` for each file outside this feature, and adds only the changes of this feature: this folder and the 16 documents of phase 180. The close-out of feat-9 that was pushed after its merge is in the same pull request (SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8, Step 8). `bin/_common.sh` puts the pinned tools (JDK, pnpm, just) first in the PATH. The gates `validate`, `traceability`, `commit-check`, `check-sudo`, `secret-scan` and `check-workflows` pass. The status is `review`.
+
+Handover: the owner reviews the pull request. Open: the demo scripts are not run again after the merge; the rules of phase 120 come before feat-50 and are not compared with the rules of feat-50.
 
 #### 2026-11-17 09:20:00.000Z - Phases 180 and 190: UCs, REQs, VCRs and UML diagrams
 
