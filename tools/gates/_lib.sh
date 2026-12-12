@@ -26,12 +26,17 @@ require_cmd() {
 # backend_maven_args <backend dir>
 #
 # The extra Maven arguments for a build of the Maven module (feat-9-walking-skeleton, Task 200.120): the
-# property build.info.commit with the sha of HEAD of the repository of <backend dir> (git rev-parse HEAD).
+# property build.info.commit with the sha of HEAD of the repository of <backend dir> (git rev-parse HEAD), with the
+# suffix -dirty if the work tree has a change that is not committed (a changed or a new file that git does not
+# ignore): the commit of the response of GET /info then does not name the exact source of the build.
 # The value of the property is filtered into the resource build-info.properties of the module
 # (the execution default-resources of maven-resources-plugin, backend/pom.xml), and the operation GET /info
 # gives it (the version and the commit come from the build, and not from a fixed text). The default of the
 # property in backend/pom.xml is unknown, and a <backend dir> that is no git repository with a commit (or a
-# git that is not on the PATH) gives no argument (the default of the pom applies, and the build runs).
+# git that is not on the PATH) gives no argument (the default of the pom applies, and the build runs). The
+# service does not start with the value unknown (the class BuildInfoProvider stops), so a recipe that starts
+# the service needs the commit: a build that does not compile or start the service (for example the SBOM) runs
+# without it.
 #
 # Sets MAVEN_BUILD_ARGS (an array of the arguments). The caller adds the array to its call of ./mvnw:
 #
@@ -46,6 +51,9 @@ backend_maven_args() {
     [[ $# -eq 1 && -n "${dir}" ]] || return 0
     sha="$(git -C "${dir}" rev-parse HEAD 2>/dev/null || true)"
     if [[ -n "${sha}" && "${sha}" =~ ^[0-9a-f]{40}$ ]]; then
+        if [[ -n "$(git -C "${dir}" status --porcelain 2>/dev/null || true)" ]]; then
+            sha="${sha}-dirty"
+        fi
         MAVEN_BUILD_ARGS+=("-Dbuild.info.commit=${sha}")
     fi
     return 0
@@ -97,6 +105,25 @@ make_python_env() {
     GATE_PYTHON="${GATE_ENV_DIR}/venv/bin/python"
     uv pip install --quiet --python "${GATE_PYTHON}" --require-hashes --only-binary :all: -r "${lock_file}" \
         || die "uv did not install ${lock_name} from ${lock_file} (see the message of uv above)"
+}
+
+# make_python_bare_env
+#
+# Makes a temporary virtual environment with a Python of PYTHON_VERSION and NO package (feat-9-walking-skeleton,
+# Task 500.120): for a gate script of this folder that uses the standard library only, for example
+# security_threshold.py. Nothing is installed, so no lock file is needed. It sets GATE_ENV_DIR (the temporary folder) and
+# GATE_PYTHON (the Python of the environment), like make_python_env, and removes the folder when the script ends. The
+# caller that has its own trap on EXIT must remove "${GATE_ENV_DIR}" in that trap too (a trap that is set later replaces
+# this one).
+make_python_bare_env() {
+    local python_version
+    python_version="$(version_of PYTHON_VERSION)"
+    [[ "${python_version}" =~ ^3\.[0-9]+$ ]] || die "PYTHON_VERSION is not a minor version like 3.13: '${python_version}'"
+    require_cmd uv
+    GATE_ENV_DIR="$(mktemp -d)"
+    trap 'rm -rf "${GATE_ENV_DIR}"' EXIT
+    uv venv --quiet --python "${python_version}" "${GATE_ENV_DIR}/venv" || die "uv could not make a virtual environment with Python ${python_version}"
+    GATE_PYTHON="${GATE_ENV_DIR}/venv/bin/python"
 }
 
 # copy_work_tree <dest>

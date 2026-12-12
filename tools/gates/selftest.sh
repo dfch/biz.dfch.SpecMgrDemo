@@ -414,8 +414,12 @@ wf_case ampnpm 1 "job 'architecture-model' lacks the required action(s) pnpm/act
 # an extra action in a job of feat-7
 wf_case nutbnode 1 "job 'test-unit-backend' has the action(s) actions/setup-node, which are not in required-setup.txt" "test-unit-backend: an extra action (Node)" \
     's|^      - run: just test-unit-backend$|      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # actions/setup-node v7.1.0\n        with:\n          node-version: "26.13.0"\n&|'
-wf_case e2ejava 1 "job 'test-e2e' has the action(s) actions/setup-java, which are not in required-setup.txt" "test-e2e: an extra action (Java)" \
-    's|^      - run: just test-e2e$|      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # actions/setup-java v6.1.0\n        with:\n          distribution: temurin\n          java-version: "21.0.13+9"\n&|'
+wf_case e2ejava 1 "job 'test-e2e' lacks the required action(s) actions/setup-java" "test-e2e: setup-java removed (only in this job; the end-to-end test of the real service starts the backend, feat-9-walking-skeleton, Phase 400)" \
+    "$(job_range test-e2e test-e2e){/actions\/setup-java@/,/java-version:/d}"
+wf_case e2eupload 1 "job 'test-e2e' has the action(s) actions/upload-artifact, which are not in required-setup.txt" "test-e2e: an extra action (the upload of an artifact, the reports are console reports)" \
+    's|^      - run: just test-e2e$|      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact v7.0.2\n        with:\n          name: x\n          path: build/\n&|'
+wf_case secretuv 1 "job 'secret-scan' lacks the required action(s) astral-sh/setup-uv" "secret-scan: setup-uv removed (only in this job; the level gate of the three security recipes runs in a Python environment that uv makes, feat-9-walking-skeleton, Phase 500)" \
+    "$(job_range secret-scan secret-scan){/astral-sh\/setup-uv@/,/version: \"0.13.7\"/d}"
 wf_case amupload 1 "job 'architecture-model' has the action(s) actions/upload-artifact, which are not in required-setup.txt" "architecture-model: an extra action (the upload of an artifact, the reports are console reports)" \
     's|^      - run: just architecture-model$|      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact v7.0.2\n        with:\n          name: x\n          path: build/\n&|'
 # an if where the gate does not allow it (the only if is for the SBOM upload of license-check). The
@@ -467,8 +471,8 @@ expect 2 "has no job" "required-setup.txt has no job" run_real_wf "${work}/wf-re
 printf 'ci.yml validate\nci.yml validate\n' >"${work}/required-twice.txt"
 expect 2 "is twice in the file" "required-setup.txt has a job twice" run_real_wf "${work}/wf-real" "${work}/required-twice.txt"
 expect 2 "cannot read" "required-setup.txt does not exist" run_real_wf "${work}/wf-real" "${work}/no-such-required.txt"
-# the data file of the repository is the one that the workflow needs: each of the 27 jobs is in it
-expect 0 "27 run step(s)" "required-setup.txt of the repository has the 27 gate jobs (7 of feat-5, 5 of feat-6: lint, breaking-changes, check-generated, compile, api-docs, 11 of feat-7: test-unit-backend, test-integration-backend, test-unit-frontend, test-e2e, test-random-backend, test-random-frontend, mutation-backend, mutation-frontend, architecture-backend, architecture-frontend, architecture-model, and 4 of feat-8: traceability, vuln-scan, secret-scan, workflow-scan)" run_real_wf "${work}/wf-real"
+# the data file of the repository is the one that the workflow needs: each of the 28 jobs is in it
+expect 0 "28 run step(s)" "required-setup.txt of the repository has the 28 gate jobs (7 of feat-5, 5 of feat-6: lint, breaking-changes, check-generated, compile, api-docs, 11 of feat-7: test-unit-backend, test-integration-backend, test-unit-frontend, test-e2e, test-random-backend, test-random-frontend, mutation-backend, mutation-frontend, architecture-backend, architecture-frontend, architecture-model, 4 of feat-8: traceability, vuln-scan, secret-scan, workflow-scan, and 1 of feat-50: check-model-generated)" run_real_wf "${work}/wf-real"
 
 # ---------------------------------------------------------------------------------------------
 section "check-pins.sh (Task 130.142)"
@@ -527,6 +531,8 @@ pin_case testgatesjava 1 "\`java-version\` is 21," "test-gates job: the Java ver
 pin_case nutbjava 1 "\`java-version\` is 21," "test-unit-backend job: the Java version is not the one of versions.env" "$(job_range test-unit-backend test-unit-backend)s#java-version: \"$(version_of JDK_VERSION)\"#java-version: \"21\"#"
 pin_case nutfnode 1 "\`node-version\` is 24.0.0" "test-unit-frontend job: the Node version is not the one of versions.env" "$(job_range test-unit-frontend test-unit-frontend)s#node-version: \"$(version_of NODE_VERSION)\"#node-version: \"24.0.0\"#"
 pin_case e2enode 1 "\`node-version\` is 24.0.0" "test-e2e job: the Node version is not the one of versions.env" "$(job_range test-e2e test-e2e)s#node-version: \"$(version_of NODE_VERSION)\"#node-version: \"24.0.0\"#"
+pin_case e2ejava 1 "\`java-version\` is 21," "test-e2e job: the Java version is not the one of versions.env" "$(job_range test-e2e test-e2e)s#java-version: \"$(version_of JDK_VERSION)\"#java-version: \"21\"#"
+pin_case secretuvver 1 "UV_VERSION in tools/versions.env" "secret-scan job: the uv version is not the one of versions.env (the job has setup-uv since feat-9-walking-skeleton, Phase 500)" "$(job_range secret-scan secret-scan)s#version: \"$(version_of UV_VERSION)\"#version: \"0.1.0\"#"
 pin_case mfpnpm 1 "PNPM_VERSION in tools/versions.env" "mutation-frontend job: the pnpm version is not the one of versions.env" "$(job_range mutation-frontend mutation-frontend)s#version: \"$(version_of PNPM_VERSION)\"#version: \"10.0.0\"#"
 pin_case amuvver 1 "UV_VERSION in tools/versions.env" "architecture-model job: the uv version is not the one of versions.env" "$(job_range architecture-model architecture-model)s#version: \"$(version_of UV_VERSION)\"#version: \"0.1.0\"#"
 pin_case mbjustmiss 1 "has no input \`just-version\`" "mutation-backend job: the just version is missing" "$(job_range mutation-backend mutation-backend){/just-version:/d}"
@@ -1572,22 +1578,22 @@ section "check-pins.sh: the test tools of the Maven module backend/ (feat-7-veri
 # JUnit, Testcontainers (the three modules), the JDBC driver, jqwik and the test runner
 # maven-surefire-plugin, the mutation tool PIT (the plugin pitest-maven and its plugin
 # dependency pitest-junit5-plugin, feat-7-verification-architecture-tools, Phase 120), the
-# architecture tools Spring Modulith (spring-modulith-core; the jar spring-boot that the code of
-# the core needs is, since the walking skeleton (feat-9-walking-skeleton, Phase 200), in the scope
-# compile through the starter spring-boot-starter-web, and not a test dependency of the pom - a
-# declaration direct in the scope test would win the resolution of the scope over the dependency of
-# the starter, and the main code would not compile), ArchUnit (archunit and archunit-junit5) and
-# structurizr-client (feat-7-verification-architecture-tools, Phase 130), and the coverage tool
-# JaCoCo (the plugin jacoco-maven-plugin, feat-7-verification-architecture-tools, Phase 140): the
-# properties of backend/pom.xml, and the keys JUNIT_VERSION, TESTCONTAINERS_VERSION,
-# POSTGRESQL_VERSION, JQWIK_VERSION, MAVEN_SUREFIRE_PLUGIN_VERSION, PIT_VERSION,
-# PIT_JUNIT5_PLUGIN_VERSION, SPRING_MODULITH_VERSION, SPRING_BOOT_VERSION, ARCHUNIT_VERSION,
-# STRUCTURIZR_VERSION and JACOCO_VERSION of versions.env. The messages start with `Maven test
-# pins:`. Each tool has a version key, and each case changes one place only. The jar spring-boot
-# has no case of the one place only in the loop below (the pom has no dependency spring-boot any
-# more): the key SPRING_BOOT_VERSION has the case of the form (below), and the tie of the version
-# is in the pom (the starter has the property spring-boot.version, the same value; the comment of
-# the pom records it).
+# architecture tools ArchUnit (archunit and archunit-junit5) and structurizr-client (feat-7-
+# verification-architecture-tools, Phase 130), and the coverage tool JaCoCo (the plugin
+# jacoco-maven-plugin, feat-7-verification-architecture-tools, Phase 140): the properties of
+# backend/pom.xml, and the keys JUNIT_VERSION, TESTCONTAINERS_VERSION, POSTGRESQL_VERSION,
+# JQWIK_VERSION, MAVEN_SUREFIRE_PLUGIN_VERSION, MAVEN_RESOURCES_PLUGIN_VERSION, PIT_VERSION,
+# PIT_JUNIT5_PLUGIN_VERSION, SPRING_BOOT_VERSION, ARCHUNIT_VERSION, STRUCTURIZR_VERSION and
+# JACOCO_VERSION of versions.env. The jar spring-modulith-core and the test dependency of the jar
+# spring-boot were removed in Phase 160 of feat-50 (the test code does not use them any more;
+# there is no case for them). The jar spring-boot has no test dependency in the pom any more (it
+# comes through the starter): the key SPRING_BOOT_VERSION (feat-9-walking-skeleton, Phase 200) is
+# tied to the property spring-boot.version and to the version of the starters
+# spring-boot-starter-web and spring-boot-starter-log4j2 (the review finding S4a of feat-9: the
+# tie must not be lost), and it has the cases of the one place only in the loop below, and the
+# cases of the property and of the starters (after the loop). The plugin maven-resources-plugin has
+# the key MAVEN_RESOURCES_PLUGIN_VERSION (the review finding S4b). The messages start with `Maven
+# test pins:`. Each tool has a version key, and each case changes one place only.
 real_backend_pom="${REPO_ROOT}/backend/pom.xml"
 junit_version="$(version_of JUNIT_VERSION)"
 tc_version="$(version_of TESTCONTAINERS_VERSION)"
@@ -1638,13 +1644,16 @@ expect 0 "Maven test pins: Maven test pins: backend/pom.xml" "the real backend/p
 # uses for the version (the three modules of Testcontainers have the property testcontainers.version).
 # The artifact spring-boot has no entry in the list (the section header, above): the pom has no
 # dependency org.springframework.boot:spring-boot any more (the scope compile through the starter,
-# since the walking skeleton, feat-9-walking-skeleton, Phase 200).
+# since the walking skeleton, feat-9-walking-skeleton, Phase 200). The starter spring-boot-starter-web
+# is its entry (the version of the property spring-boot.version).
 for entry in "junit-jupiter|JUNIT_VERSION|junit.version|dependency" "testcontainers|TESTCONTAINERS_VERSION|testcontainers.version|dependency" \
     "postgresql|POSTGRESQL_VERSION|postgresql.version|dependency" "jqwik|JQWIK_VERSION|jqwik.version|dependency" \
     "maven-surefire-plugin|MAVEN_SUREFIRE_PLUGIN_VERSION|maven-surefire-plugin.version|plugin" \
+    "maven-resources-plugin|MAVEN_RESOURCES_PLUGIN_VERSION|maven-resources-plugin.version|plugin" \
+    "spring-boot-starter-web|SPRING_BOOT_VERSION|spring-boot.version|dependency" \
+    "spring-boot-starter-log4j2|SPRING_BOOT_VERSION|spring-boot.version|dependency" \
     "pitest-maven|PIT_VERSION|pitest.version|plugin" \
     "pitest-junit5-plugin|PIT_JUNIT5_PLUGIN_VERSION|pitest-junit5-plugin.version|dependency" \
-    "spring-modulith-core|SPRING_MODULITH_VERSION|spring-modulith.version|dependency" \
     "archunit|ARCHUNIT_VERSION|archunit.version|dependency" \
     "archunit-junit5|ARCHUNIT_VERSION|archunit.version|dependency" \
     "structurizr-client|STRUCTURIZR_VERSION|structurizr.version|dependency" \
@@ -1659,6 +1668,19 @@ for entry in "junit-jupiter|JUNIT_VERSION|junit.version|dependency" "testcontain
         "${artifact}, one place only: pom.xml has another version (the property)" \
         "s#<${property}>${version}<#<${property}>${new_test_version}<#"
 done
+# SPRING_BOOT_VERSION (the review finding S4a): the property spring-boot.version of the pom.xml, alone. The
+# starters have a literal version that is the right one, so only the property is another value.
+spring_boot_version="$(version_of SPRING_BOOT_VERSION)"
+test_pom_case sbproperty 1 "has the property spring-boot.version ${new_test_version}, but SPRING_BOOT_VERSION in tools/versions.env is ${spring_boot_version}" \
+    "SPRING_BOOT_VERSION, one place only: the property spring-boot.version of pom.xml has another value (the starters have the right literal version)" \
+    "s#<spring-boot.version>${spring_boot_version}<#<spring-boot.version>${new_test_version}<#;s#<version>\${spring-boot.version}</version>#<version>${spring_boot_version}</version>#"
+# A starter with a literal version of another value (the property is right)
+test_pom_case sbstarter 1 "has the dependency spring-boot-starter-web ${new_test_version}, but SPRING_BOOT_VERSION in tools/versions.env is ${spring_boot_version}" \
+    "SPRING_BOOT_VERSION, one place only: the starter spring-boot-starter-web has another literal version (the property is right)" \
+    "/<artifactId>spring-boot-starter-web<\/artifactId>/,/<\/dependency>/ s#<version>\${spring-boot.version}</version>#<version>${new_test_version}</version>#"
+# A pom.xml that has no property spring-boot.version and no starter is no problem
+test_pom_case sbnone 0 "RESULT: PASS" "SPRING_BOOT_VERSION: a pom.xml without the property and without the starters passes" \
+    "s#<spring-boot.version>#<other-boot.version>#;s#</spring-boot.version>#</other-boot.version>#;s#<artifactId>spring-boot-starter-web</artifactId>#<artifactId>other-starter-web</artifactId>#;s#<artifactId>spring-boot-starter-log4j2</artifactId>#<artifactId>other-starter-log4j2</artifactId>#"
 # The version in other forms (the property of JUnit is the example)
 test_pom_case literalok 0 "RESULT: PASS" "junit-jupiter: the version is written in the dependency (the same value)" \
     "s#<version>\${junit.version}</version>#<version>${junit_version}</version>#"
@@ -1691,19 +1713,20 @@ sed -i -e 's#<groupId>org.junit.jupiter</groupId>#<groupId>other.junit</groupId>
     -e 's#<groupId>org.testcontainers</groupId>#<groupId>other.tc</groupId>#g' \
     -e 's#<groupId>org.postgresql</groupId>#<groupId>other.pg</groupId>#' \
     -e 's#<groupId>org.pitest</groupId>#<groupId>other.pitest</groupId>#g' \
-    -e 's#<groupId>org.springframework.modulith</groupId>#<groupId>other.modulith</groupId>#' \
     -e 's#<groupId>org.springframework.boot</groupId>#<groupId>other.boot</groupId>#' \
+    -e 's#<spring-boot.version>#<other-boot.version>#' -e 's#</spring-boot.version>#</other-boot.version>#' \
     -e 's#<groupId>com.tngtech.archunit</groupId>#<groupId>other.archunit</groupId>#g' \
     -e 's#<groupId>com.structurizr</groupId>#<groupId>other.structurizr</groupId>#' \
     -e 's#<groupId>org.jacoco</groupId>#<groupId>other.jacoco</groupId>#' \
-    -e 's#<artifactId>maven-surefire-plugin</artifactId>#<artifactId>other-plugin</artifactId>#' "${dir}/backend/pom.xml"
+    -e 's#<artifactId>maven-surefire-plugin</artifactId>#<artifactId>other-plugin</artifactId>#' \
+    -e 's#<artifactId>maven-resources-plugin</artifactId>#<artifactId>other-resources-plugin</artifactId>#' "${dir}/backend/pom.xml"
 expect 0 "Maven test pins: no pom.xml has a test tool" "a pom.xml with no test tool passes (the generator plugin check and the others still run)" run_test_pins "${dir}"
 # A pom.xml that is not XML
 dir="$(mk_test_root notxml)" && echo 'this is not xml' >"${dir}/backend/pom.xml"
 expect 1 "cannot read backend/pom.xml as XML" "maven test pins: a pom.xml that is not XML" run_test_pins "${dir}"
 # The form of the values in versions.env, and a key that is not there
-for key in JUNIT_VERSION TESTCONTAINERS_VERSION POSTGRESQL_VERSION JQWIK_VERSION MAVEN_SUREFIRE_PLUGIN_VERSION \
-    PIT_VERSION PIT_JUNIT5_PLUGIN_VERSION SPRING_MODULITH_VERSION SPRING_BOOT_VERSION ARCHUNIT_VERSION STRUCTURIZR_VERSION \
+for key in JUNIT_VERSION TESTCONTAINERS_VERSION POSTGRESQL_VERSION JQWIK_VERSION MAVEN_SUREFIRE_PLUGIN_VERSION MAVEN_RESOURCES_PLUGIN_VERSION \
+    PIT_VERSION PIT_JUNIT5_PLUGIN_VERSION SPRING_BOOT_VERSION ARCHUNIT_VERSION STRUCTURIZR_VERSION \
     JACOCO_VERSION; do
     for range in "^$(version_of "${key}")" "latest"; do
         sed -e "s#^${key}=.*#${key}=${range}#" "${real_versions}" >"${work}/tver-form.env"
