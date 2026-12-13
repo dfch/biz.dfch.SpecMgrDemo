@@ -4,7 +4,7 @@ created: '2026-11-17T09:22:45.572+01:00'
 id: 168114dd-d00f-41f9-bb32-9cfa0b362afe
 status: draft
 type: req
-updated: '2026-11-17T09:29:10.939+01:00'
+updated: '2026-12-13T15:38:49.527+01:00'
 version: 1.0.0
 ---
 
@@ -38,7 +38,6 @@ StRS
 
 ## Tags
 
-- iso29148:strs
 - ui
 - license
 

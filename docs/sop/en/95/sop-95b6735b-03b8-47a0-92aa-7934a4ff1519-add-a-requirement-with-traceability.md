@@ -4,7 +4,7 @@ created: '2026-11-02T14:45:15.034+01:00'
 id: 95b6735b-03b8-47a0-92aa-7934a4ff1519
 status: draft
 type: sop
-updated: '2026-11-02T15:17:51.921+01:00'
+updated: '2026-12-13T15:39:06.987+01:00'
 version: 1.0.0
 ---
 
@@ -50,7 +50,7 @@ Examine the repository for a requirement with the same meaning. If it is there, 
 
 ### Step 2: Write the requirement
 
-Make the REQ. Write the statement in ASD-STE100. Set the requirement level (MUST, SHOULD, MUST NOT, SHOULD NOT or MAY), the priority, the source and one or more ISO/IEC 25010 characteristics. Add one tag in the format `iso29148:strs`, `iso29148:syrs` or `iso29148:srs`.
+Make the REQ. Write the statement in ASD-STE100. Set the field `## Level` to the ISO/IEC/IEEE 29148 level of the requirement (`BRS`, `StRS`, `SyRS` or `SRS`, DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9), and set the priority, the source and one or more ISO/IEC 25010 characteristics. The statement tells the obligation with the word "must", "should" or "may". Do not add a tag `iso29148:`.
 
 ### Step 3: Add the link to the goal
 
@@ -81,6 +81,10 @@ Do the validation of the documents, the STE check and the traceability check. Co
 - GOL b94e2758-3368-407e-8fee-827c897e192b: Show the Goal and the Test of Each Requirement
 
 ## Updates
+
+### 2026-12-13T14:38:00.000Z - The field Level in step 3
+
+Step 3 tells the author to set the field `## Level` of the REQ (specmgr 0.39.0 and later) and not the tag `iso29148:` (decision of the owner on 2026-12-13, DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9, feat-61-req-level).
 
 ### 2026-11-02T14:17:51.797Z - Draft written
 
