@@ -306,14 +306,19 @@ def require_folder(root: Path, relative: Path) -> Path:
 
 
 def build_index(root: Path) -> Index:
-    """Read the identifiers and the statuses of the documents in `docs/<type>/` and the folders of `.specmgr/feat/`."""
+    """Read the identifiers and the statuses of the documents in `docs/<type>/` and the folders of `.specmgr/feat/`.
+
+    A document is in `docs/<type>/en/<shard>/` (the layout of specmgr 0.39.0 and later, feat-59-specmgr-layout) or
+    directly in `docs/<type>/` (the old layout; the fixtures of the gate tests use it, and `just validate` stops a real
+    document there). A variant in another language folder is no document of its own.
+    """
     require_folder(root, Path("docs"))
     documents: dict[tuple[str, str], Document] = {}
     for doc_type in DOC_TYPES:
         folder = root / "docs" / doc_type
         if not folder.is_dir():
             continue
-        for path in sorted(folder.glob("*.md")):
+        for path in sorted([*folder.glob("*.md"), *folder.glob("en/[0-9a-f][0-9a-f]/*.md")]):
             front, _, _ = split_frontmatter(read_text(path))
             if front is None:
                 continue

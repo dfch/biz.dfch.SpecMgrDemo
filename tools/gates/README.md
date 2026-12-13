@@ -220,6 +220,8 @@ A change of a comment of `contracts/openapi.yaml` gives the same files. The gate
 
 `just traceability` is Gate 2 of DEC 361678a6-f941-473b-a058-1ba2bacf7d3d (DEC f21920d2-4da5-4cf7-bd94-2e9bcba77342: the project uses the specmgr identifier as the only reference). The script is `traceability.py`, and `traceability.sh` starts it in the hash-locked environment of specmgr (`make_python_env specmgr`). The plan is `feat-8-traceability-security-gates` (GitHub issue #8, Phase 110). Phase 150 of `feat-50-structurizr-model-rules` rewrites the check for the model: it reads the property `specmgr-refs` (the new form `TYPE UUID; TYPE UUID`, DEC e85e9685-0787-4dff-9ee5-9d46670e9ee4), and it keeps the old property `specmgr-req` working for one release (the compatibility, Task 150.110).
 
+**The documents.** The check reads the source documents in `docs/<type>/en/<shard>/` (the layout of specmgr 0.39.0 and later) and in `docs/<type>/` (the old layout, which the fixtures of the tests use). A variant in another language folder is no document of its own (feat-59-specmgr-layout).
+
 **The check levels.** An error stops the gate (exit code 1). A warning does not stop the gate (exit code 0). The output has the warnings and the errors as two parts, and each finding has the file and the rule (`ERROR <file>:<line>: [<rule>] <text>`). The last line is `RESULT: PASS` or `RESULT: FAIL`.
 
 | Level | Rule | What the check examines | Source |

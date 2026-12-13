@@ -277,6 +277,14 @@ make_case err-language-only-document err-language-only-document
 case_check err-language-only-document 1 "ERROR docs/notes.md:1: [reference-has-no-target] the reference REQ 5a5a5a5a-5a5a-45a5-85a5-5a5a5a5a5a5a has no target"
 
 echo
+echo "== The layout docs/<type>/<language>/<shard>/ of specmgr 0.39.0 and later (feat-59-specmgr-layout, Task 110.100)"
+make_case ok-shard-layout ok-shard-layout
+case_check ok-shard-layout 0 "RESULT: PASS (0 warning(s))" "3 REQ (1 approved)" "ERRORS (0)"
+make_case err-shard-variant-only err-shard-variant-only
+case_check err-shard-variant-only 1 "ERROR docs/notes.md:1: [reference-has-no-target] the reference REQ 5b5b5b5b-5b5b-45b5-85b5-5b5b5b5b5b5b has no target" \
+    "2 REQ (1 approved)"
+
+echo
 echo "== A list of identifiers in x-specmgr-req (a text with commas, and a YAML list)"
 make_case ok-openapi-id-list ok-openapi-id-list
 case_check ok-openapi-id-list 0 "RESULT: PASS (0 warning(s))" "4 identifiers in the OpenAPI file"

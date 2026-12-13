@@ -155,7 +155,7 @@ expect 0 "1 commit message(s) correct. PASS" \
     "the commit-check gate passes with the merge in the range (the gate skips merge commits via --no-merges)" case3_gate
 
 section "case 4: a document that fails the validation is stopped at the second gate (validate)"
-doc="docs/txt/txt-eff55a59-137b-40b0-8f7b-44c349aa923a-engineering-handbook.md"
+doc="docs/txt/en/ef/txt-eff55a59-137b-40b0-8f7b-44c349aa923a-engineering-handbook.md"
 sed -i -e 's/^version: 1\.0\.0$/version: 1.0.0\ncorruption: [unclosed,/' "${repo}/${doc}"
 check "the test corrupted the document (an unclosed flow sequence in the frontmatter)" \
     grep -q '^corruption: \[unclosed,$' "${repo}/${doc}"
