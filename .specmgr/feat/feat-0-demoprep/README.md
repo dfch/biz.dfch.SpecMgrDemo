@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-17T07:24:57.788+01:00'
 id: feat-0-demoprep
-status: review
+status: done
 type: feat
-updated: '2026-12-12T10:00:00.000+01:00'
+updated: '2026-12-13T13:06:36.274+01:00'
 version: 1.0.0
 ---
 
@@ -158,7 +158,7 @@ The scripts in `bin/` are the commands of the demo. Their names follow the form 
 
 ### Current Status
 
-**As of 2026-12-12**: All phases (100 to 190) are done, all acceptance criteria are met, and all work is committed. The status is `review`: the branch has `origin/dev` merged in and waits for the review of the owner (SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8).
+**As of 2026-12-13**: All phases (100 to 190) are done and all acceptance criteria are met. The owner accepted the work and merged it into `dev`. The status is `done`.
 
 ### Blockers
 
@@ -167,6 +167,10 @@ The scripts in `bin/` are the commands of the demo. Their names follow the form 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-13 12:10:00.000Z - Accepted by the owner, status done
+
+The owner reviewed and merged the pull request of the feature on 2026-12-13, while the status was still `review`. The owner told the agent to set the status `done` in its own pull request (statement of the owner on 2026-12-13, in the chat: "feat README: commit, create PR and merge"; SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8, Step 8). The status is `done`. Open: none.
 
 #### 2026-12-12 21:30:00.000Z - Fix of the gate vuln-scan
 
