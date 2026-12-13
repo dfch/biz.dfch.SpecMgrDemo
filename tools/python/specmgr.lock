@@ -24,9 +24,9 @@ attrs==26.1.0 \
     # via
     #   jsonschema
     #   referencing
-biz-dfch-specmgr==0.38.0 \
-    --hash=sha256:b26b4dd357b99214a3df6281fc87a2bbaa886d93e0cbfe5e867fd85908e604c3 \
-    --hash=sha256:c238665f5bc0a60e7d417b6c7df30584c27dea5db7752d5c1e935d86038136c8
+biz-dfch-specmgr==0.40.0 \
+    --hash=sha256:b45a48dda47d24b00e8d1038b759c62bb4e62cf72364f84729f25ab4e5fc21e8 \
+    --hash=sha256:fd4fe812571625763a3896fc2e7d781f3c4d31098aaf88aec982852023f4478a
     # via -r tools/versions.env
 cffi==2.1.1 ; platform_python_implementation != 'PyPy' \
     --hash=sha256:046bfc24911b37851ee1b51aab8bffe713d89c68c6a057b09484ce9fd5f69b4e \

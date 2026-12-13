@@ -30,7 +30,7 @@ The values that come from the backend (the address of the repository, the licens
 
 ## Level
 
-MUST
+StRS
 
 ## Priority
 

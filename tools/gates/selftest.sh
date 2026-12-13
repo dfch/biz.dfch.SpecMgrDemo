@@ -2499,9 +2499,9 @@ docs="${work}/docs-repo"
 git init -q -b base "${docs}"
 dgit() { git -C "${docs}" -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false "$@"; }
 run_docs() { env GATE_WORK_ROOT="${docs}" "${GATES_DIR}/validate-docs.sh" "$1"; }
-valid_doc="$(ls "${REPO_ROOT}"/docs/dec/dec-a56f231b-*.md)"
-bad_name="docs/dec/dec-00000000-0000-4000-8000-000000000000-bad.md"
-mkdir -p "${docs}/docs/dec"
+valid_doc="$(ls "${REPO_ROOT}"/docs/dec/en/a5/dec-a56f231b-*.md)"
+bad_name="docs/dec/en/00/dec-00000000-0000-4000-8000-000000000000-bad.md"
+mkdir -p "${docs}/docs/dec/en/00" "${docs}/docs/dec/en/a5"
 echo "x" >"${docs}/README.md"
 dgit add -A && dgit commit -q -m "base"
 dgit switch -q -c with-bad-base
@@ -2513,8 +2513,8 @@ dgit add -A && dgit commit -q -m "no document"
 expect 0 "Nothing to validate" "no document changed" run_docs base
 
 dgit switch -q -c valid base
-mkdir -p "${docs}/docs/dec"
-cp "${valid_doc}" "${docs}/docs/dec/"
+mkdir -p "${docs}/docs/dec/en/00" "${docs}/docs/dec/en/a5"
+cp "${valid_doc}" "${docs}/docs/dec/en/a5/"
 dgit add -A && dgit commit -q -m "a valid document"
 expect 0 "linted=1 failed=0" "a valid document" run_docs base
 dgit update-ref refs/remotes/origin/main base
@@ -2523,14 +2523,14 @@ expect 0 "linted=1 failed=0" "a valid document, base origin/main" run_docs origi
 expect 0 "linted=1 failed=0" "a valid document, base origin/dev" run_docs origin/dev
 
 dgit switch -q -c invalid valid
-mkdir -p "${docs}/docs/dec"
+mkdir -p "${docs}/docs/dec/en/00" "${docs}/docs/dec/en/a5"
 printf '# Not a decision\n' >"${docs}/${bad_name}"
 dgit add -A && dgit commit -q -m "an invalid document"
 expect 1 "failed=1" "an invalid document in a commit" run_docs base
 expect 1 "failed=1" "an invalid document in a commit, base origin/main" run_docs origin/main
 
 dgit switch -q valid
-printf '# Not a decision\n' >"${docs}/docs/dec/$(basename "${valid_doc}")"
+printf '# Not a decision\n' >"${docs}/docs/dec/en/a5/$(basename "${valid_doc}")"
 expect 1 "failed=1" "a document that is invalid in the working tree only" run_docs base
 dgit checkout -q -- .
 
