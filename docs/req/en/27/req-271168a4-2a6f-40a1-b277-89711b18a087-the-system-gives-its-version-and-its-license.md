@@ -4,7 +4,7 @@ created: '2026-11-15T21:50:00.000+01:00'
 id: 271168a4-2a6f-40a1-b277-89711b18a087
 status: accepted
 type: req
-updated: '2026-11-15T21:50:00.000+01:00'
+updated: '2026-12-13T15:38:49.836+01:00'
 version: 1.0.0
 ---
 
@@ -34,7 +34,6 @@ SyRS
 
 ## Tags
 
-- iso29148:syrs
 - contracts
 - openapi
 

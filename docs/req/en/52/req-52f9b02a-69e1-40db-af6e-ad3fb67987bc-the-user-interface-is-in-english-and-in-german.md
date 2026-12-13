@@ -4,7 +4,7 @@ created: '2026-11-17T09:22:57.558+01:00'
 id: 52f9b02a-69e1-40db-af6e-ad3fb67987bc
 status: draft
 type: req
-updated: '2026-11-17T09:29:14.403+01:00'
+updated: '2026-12-13T15:38:50.087+01:00'
 version: 1.0.0
 ---
 
@@ -38,7 +38,6 @@ StRS
 
 ## Tags
 
-- iso29148:strs
 - ui
 - i18n
 

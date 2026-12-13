@@ -4,7 +4,7 @@ created: '2026-11-02T14:43:12.143+01:00'
 id: 00a85fb8-19a2-4850-bf5f-4a18e47d46e9
 status: accepted
 type: dec
-updated: '2026-11-02T15:17:51.636+01:00'
+updated: '2026-12-13T15:38:35.167+01:00'
 version: 1.0.0
 ---
 
@@ -29,7 +29,7 @@ ISO/IEC/IEEE 29148 gives four levels of requirements: business (BRS), stakeholde
 
 ## Decision Outcome
 
-The project uses a REQ tag for the level and a QA title prefix for the level of the interview. Each REQ has one tag in the format `iso29148:strs`, `iso29148:syrs` or `iso29148:srs`. Specmgr has no SRS type. Until it has one, one SYSRS for each software item holds the requirements of the SRS level.
+The project uses the field `## Level` of a REQ for the level and a QA title prefix for the level of the interview. The value of `## Level` is `BRS`, `StRS`, `SyRS` or `SRS` (specmgr 0.39.0 and later). A REQ has no tag that starts with `iso29148:`. Specmgr has no SRS type. Until it has one, one SYSRS for each software item holds the requirements of the SRS level.
 
 ### Consequences
 
@@ -39,7 +39,7 @@ The project uses a REQ tag for the level and a QA title prefix for the level of 
 
 ### Confirmation
 
-A gate stops the pull request in each of these conditions. A REQ has no tag that starts with `iso29148:`. A REQ has more than one such tag. The value of the tag is not known. A REQ has no Source. A REQ has no entry for Characteristics.
+specmgr stops a REQ that has no field `## Level` or a value that is not one of the four levels, so `just validate` stops the pull request. A gate stops the pull request in each of these conditions. A REQ has no Source. A REQ has no entry for Characteristics.
 
 ## Roles and Responsibilities
 
@@ -71,13 +71,17 @@ Planning session of 2026-11-02.
 | Level | Artifacts |
 |---|---|
 | BRS | GOL, PRB, and QA with the title prefix `BRS:` |
-| StRS | QA with the title prefix `StRS:`, and REQ with the tag `iso29148:strs` |
-| SyRS | SYSRS, REQ with the tag `iso29148:syrs`, and QA with the title prefix `SyRS:` |
-| SRS | REQ with the tag `iso29148:srs`, and QA with the title prefix `SRS:` |
+| StRS | QA with the title prefix `StRS:`, and REQ with `## Level` `StRS` |
+| SyRS | SYSRS, REQ with `## Level` `SyRS`, and QA with the title prefix `SyRS:` |
+| SRS | REQ with `## Level` `SRS`, and QA with the title prefix `SRS:` |
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-13 14:38:00.000Z - The field Level gives the level of a REQ
+
+The owner decided on 2026-12-13, in the chat, that the field `## Level` of a REQ gives its level ("Step 2: (A) use \"Level\""; feat-61-req-level, GitHub issue #61). specmgr 0.39.0 added the mandatory field with the values `BRS`, `StRS`, `SyRS` and `SRS`, so the tag `iso29148:` was a second copy of the same fact (DEC 2468257f-cb4e-4f30-a8df-6fc1d86759ce). The agent changed the Decision Outcome, the Confirmation and the table in More Information. The tag is removed from the REQs. The status is not changed. The owner reviews the change in the pull request.
 
 ### 2026-11-02 00:00:00.000Z - Draft written
 

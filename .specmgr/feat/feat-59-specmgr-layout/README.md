@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-13T14:22:34.293+01:00'
 id: feat-59-specmgr-layout
-status: review
+status: done
 type: feat
-updated: '2026-12-13T14:53:42.818+01:00'
+updated: '2026-12-13T15:28:13.361+01:00'
 version: 1.0.0
 ---
 
@@ -79,7 +79,7 @@ The traceability gate keeps reading `docs/<type>/*.md` too, so the fixtures of i
 
 ### Current Status
 
-**As of 2026-12-13**: All tasks are done and all acceptance criteria are met. The status is `review`: the pull request waits for the review of the owner.
+**As of 2026-12-13**: All tasks are done and all acceptance criteria are met. The owner accepted the work and merged it into `dev`. The status is `done`.
 
 ### Blockers
 
@@ -89,13 +89,17 @@ The traceability gate keeps reading `docs/<type>/*.md` too, so the fixtures of i
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-#### 2026-12-13 15:30:00.000Z - Phases 100 and 110 complete
+#### 2026-12-13 14:28:00.000Z - Accepted by the owner, status done
+
+The owner merged the pull request of the feature on 2026-12-13 while the status was `review`, and then accepted the work (statement of the owner on 2026-12-13, in the chat: "#59: done"). The status is `done` (SOP 766e4c27-31e3-495f-9f37-307c5f3ee0e8, Step 8: the change goes into the next pull request). Open: DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9 and the field `## Level` (see the entry of phases 100 and 110).
+
+#### 2026-12-13 13:53:00.000Z - Phases 100 and 110 complete
 
 Done: specmgr 0.40.0 (the lock file changes only the line of specmgr, no other package). The 64 documents are moved with `git mv`. specmgr 0.39.0 also changed `## Level` of a REQ: it is now the ISO/IEC/IEEE 29148 kind (`BRS`, `StRS`, `SyRS`, `SRS`), and the RFC 2119 keywords are gone. The 6 REQs had `MUST`, so they did not parse. The value is now the kind of the tag `iso29148:` of each REQ (4 `StRS`, 2 `SyRS`, DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9). The statement of each REQ has the word "must", so the obligation stays. The documents did not parse, so the specmgr tools could not edit them: the value was changed by hand, as the recovery of specmgr tells. The frontmatter is not changed. The traceability gate reads `docs/<type>/en/<shard>/`, with two new test cases. Results: `specmgr lint` 0.40.0 for all documents: 78 linted, 0 failed, 0 layout violations. `just validate` (65 linted, 0 failed), `just check-pins`, `just traceability` (6 REQ, 10 VCR, 0 errors, the same as before), `just check-sudo`, `just test-traceability-gate` (79 ok), `just test-gates` (0 failed) and `just test-hooks` (9 cases) pass.
 
 Open for the owner: DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9 tells to give the level of a REQ with a tag, because specmgr had no field for it. specmgr now has the field `## Level`. The agent does not change the DEC (DEC cc4449cd-78fb-452a-904f-7efda89cf004).
 
-#### 2026-12-13 14:00:00.000Z - Created
+#### 2026-12-13 13:22:34.000Z - Created
 
 The owner told the agent to fix the documents so that all specmgr documents are correct (statement of the owner on 2026-12-13, in the chat).
 
@@ -103,11 +107,11 @@ The owner told the agent to fix the documents so that all specmgr documents are 
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-#### 2026-12-13 15:30:00.000Z - The Level of a REQ comes from its tag iso29148
+#### 2026-12-13 13:53:00.000Z - The Level of a REQ comes from its tag iso29148
 
 The new value of `## Level` of each REQ is the kind of its tag `iso29148:` (`strs` is `StRS`, `syrs` is `SyRS`). The tag is the source of the level in DEC 00a85fb8-19a2-4850-bf5f-4a18e47d46e9, so the value is a copy and not a new decision.
 
-#### 2026-12-13 14:00:00.000Z - The traceability gate reads the two layouts
+#### 2026-12-13 13:22:34.000Z - The traceability gate reads the two layouts
 
 The gate reads `docs/<type>/en/<shard>/*.md` and `docs/<type>/*.md`. The second place keeps the 25 fixtures of the gate tests unchanged. The validate gate stops a real document at the second place.
 
