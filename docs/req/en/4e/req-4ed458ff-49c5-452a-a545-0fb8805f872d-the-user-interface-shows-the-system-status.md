@@ -27,7 +27,7 @@ The status section works independently of the other sections of the page. A fail
 
 ## Level
 
-MUST
+StRS
 
 ## Priority
 

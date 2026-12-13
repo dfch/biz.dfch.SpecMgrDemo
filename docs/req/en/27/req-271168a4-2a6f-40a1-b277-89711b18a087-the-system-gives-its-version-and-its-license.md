@@ -26,7 +26,7 @@ The operation in `contracts/openapi.yaml` has the identifier of this requirement
 
 ## Level
 
-MUST
+SyRS
 
 ## Priority
 

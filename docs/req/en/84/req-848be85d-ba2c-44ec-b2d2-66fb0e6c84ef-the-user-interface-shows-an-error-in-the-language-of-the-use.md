@@ -32,7 +32,7 @@ The error of one section does not change the other sections. The section of the 
 
 ## Level
 
-MUST
+StRS
 
 ## Priority
 
