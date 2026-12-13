@@ -6,7 +6,7 @@ Each CI job runs one `just` recipe. The versions are pinned in `tools/versions.e
 |---|---|---|
 | just 1.59.0 | The one entry point of every gate. A CI step may only run `just <recipe>` | all |
 | uv 0.13.7, Python 3.13 | Run the gate scripts (`check_pins`, `check_workflows`, `traceability`, `license_check`) and the hash-locked Python tools | most |
-| specmgr 0.38.0 | Lints the specmgr documents (`docs/`, `.specmgr/`). Its `find_references` is the base of the traceability check | `validate`, `traceability` |
+| specmgr 0.40.0 | Lints the specmgr documents (`docs/`, `.specmgr/`). Its `find_references` is the base of the traceability check | `validate`, `traceability` |
 | own scripts | Conventional Commits with the feature scope; workflow form; pins; `sudo` scan | `commit-check`, `check-workflows`, `check-pins`, `check-sudo` |
 | cyclonedx-maven-plugin 2.9.3 | SBOM of the backend (CycloneDX 1.6, Maven) | `sbom`, `license-check` |
 | cdxgen 12.9.0 | SBOM of the frontend (CycloneDX 1.6, from the pnpm lock file) | `sbom`, `license-check` |
